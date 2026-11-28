@@ -1,6 +1,6 @@
 # DG. / A Personal Scrapbook
 
-Source code for **[goncharov-code.ru](https://goncharov-code.ru/)** - Daniil Goncharov's personal portfolio.
+Source code for **[goncharov-code.ru](https://goncharov-code.ru/)** — Daniil Goncharov's personal portfolio.
 
 An independent portfolio inspired by the visual language of analog journals: torn paper, instant photographs, handwritten notes, illustrated project cards, and a hand-drawn butterfly. The overall identity is intentionally restrained: charcoal, off-white, and muted blue.
 
@@ -36,4 +36,4 @@ Visit `http://localhost:8000/`. For deployment, GitHub Pages publishes the repos
 
 Commercial examples intentionally omit private customer records and proprietary source code.
 
-c 2026 Daniil Goncharov.
+© 2026 Daniil Goncharov.
