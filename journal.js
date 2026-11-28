@@ -48,7 +48,7 @@
   document.querySelector('.footer-brand').setAttribute('aria-label',locale==='en'?'Back to top':'Наверх');
   document.querySelector('.index-strip').setAttribute('aria-label',locale==='en'?'Page sections':'Разделы страницы');
   document.querySelector('.brand').setAttribute('aria-label',locale==='en'?'Daniil Goncharov — home':'Даниил Гончаров — главная');
-  document.querySelector('#menu-toggle').setAttribute('aria-label',locale==='en'?'Open navigation':'Открыть меню');
+  syncHeaderLabels();
   document.querySelector('.hero-collage').setAttribute('aria-label',locale==='en'?'Butterfly, torn paper and travel photographs':'Бабочка, бумажный коллаж и фотографии');
   document.querySelector('.hero-butterfly').alt=locale==='en'?'A white paper butterfly against a blue sky':'Белая бумажная бабочка на фоне синего неба';
   document.querySelector('.project-filters').setAttribute('aria-label',locale==='en'?'Project filters':'Фильтры проектов');
@@ -67,10 +67,81 @@
  function openModal(id){const p=projects.find(x=>x.id===id);if(!p)return;previousFocus=document.activeElement;const d=p[locale];modalRoot.innerHTML=`<div class="modal-backdrop" id="modal-backdrop"><section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"><div class="modal-header"><span>${safe(p.year)}</span><button class="modal-close" type="button" aria-label="${safe(trans('modal.close'))}">×</button></div><h2 id="modal-title">${safe(d.name)}</h2><p class="modal-intro">${safe(d.intro)}</p><h3>${safe(trans('modal.challenge'))}</h3><p>${safe(d.challenge)}</p><h3>${safe(trans('modal.solution'))}</h3><ul>${d.solution.map(s=>`<li>${safe(s)}</li>`).join('')}</ul><h3>${safe(trans('modal.result'))}</h3><p>${safe(d.result)}</p>${d.note?`<p class="modal-note">${safe(d.note)}</p>`:''}<div class="modal-tags">${p.stack.map(s=>`<span>${safe(s)}</span>`).join('')}</div><p class="modal-status">${safe(trans('modal.status'))} — ${safe(d.status)}</p>${p.repo?`<a class="modal-repository" href="https://github.com/davins526/${safe(p.repo)}">${safe(trans('modal.repository'))}</a>`:''}</section></div>`;setModalState(true);modalRoot.querySelector('.modal-close').focus()}
  document.addEventListener('click',e=>{const trigger=e.target.closest('[data-open]');if(trigger)openModal(trigger.dataset.open);if(e.target.closest('.modal-close')||e.target.id==='modal-backdrop')closeModal()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalRoot.firstChild)closeModal();if(e.key==='Tab'&&modalRoot.firstChild){const dialog=modalRoot.querySelector('.modal-dialog'),focusables=[...dialog.querySelectorAll('button, a[href], input, textarea, select')];if(!focusables.length)return;let first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
- const nav=document.getElementById('site-nav'),menuBtn=document.getElementById('menu-toggle');
- menuBtn.addEventListener('click',()=>{const open=menuBtn.getAttribute('aria-expanded')!=='true';nav.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',locale==='en'?(open?'Close navigation':'Open navigation'):(open?'Закрыть меню':'Открыть меню'))});
- nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(menuBtn.getAttribute('aria-expanded')==='true')menuBtn.click()}));
+ const root = document.documentElement;
+ const header = document.querySelector('.site-header');
+ const nav = document.getElementById('site-nav');
+ const menuBtn = document.getElementById('menu-toggle');
+ const themeBtn = document.getElementById('theme-toggle');
+ const brand = header.querySelector('.brand');
+ const brandMark = brand.querySelector('.brand-mark');
+ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+ const menuIsOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
+
+ function syncHeaderLabels() {
+  const russian = locale === 'ru';
+  const light = root.dataset.theme === 'light';
+  themeBtn.setAttribute('aria-label', russian ? 'Светлая тема' : 'Light theme');
+  themeBtn.setAttribute('aria-pressed', String(light));
+  themeBtn.title = russian
+   ? (light ? 'Включить тёмную тему' : 'Включить светлую тему')
+   : (light ? 'Switch to dark theme' : 'Switch to light theme');
+  menuBtn.setAttribute('aria-label', russian
+   ? (menuIsOpen() ? 'Закрыть меню' : 'Открыть меню')
+   : (menuIsOpen() ? 'Close navigation' : 'Open navigation'));
+ }
+
+ function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  syncHeaderLabels();
+ }
+
+ themeBtn.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f5f4f0' : '#1c1d20';
+  try { localStorage.setItem('dg-portfolio-theme', theme); } catch {}
+  syncHeaderLabels();
+ });
+ menuBtn.addEventListener('click', () => setMenu(!menuIsOpen()));
+ document.addEventListener('click', event => {
+  if (menuIsOpen() && !header.contains(event.target)) setMenu(false);
+ });
+ document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !menuIsOpen()) return;
+  setMenu(false);
+  menuBtn.focus();
+ });
+ brand.addEventListener('click', () => {
+  setMenu(false);
+  if (!reduceMotion.matches) brandMark.classList.add('taking-flight');
+ });
+ brandMark.addEventListener('animationend', () => brandMark.classList.remove('taking-flight'));
+
+ const sectionLinks = [...nav.querySelectorAll('a')].map(link => {
+  link.addEventListener('click', () => setMenu(false));
+  return { link, section: document.getElementById(link.hash.slice(1)) };
+ });
+ let scrollFrame = 0;
+ function syncActiveSection() {
+  scrollFrame = 0;
+  header.toggleAttribute('data-scrolled', window.scrollY > 12);
+  const sectionLine = header.offsetHeight + 56;
+  const lastReached = sectionLinks.findLastIndex(({ section }) => section.getBoundingClientRect().top <= sectionLine);
+  const atBottom = window.scrollY > 0 && Math.ceil(window.scrollY + window.innerHeight) >= root.scrollHeight;
+  const active = atBottom ? sectionLinks.length - 1 : lastReached;
+  sectionLinks.forEach(({ link }, index) => {
+   if (index === active) link.setAttribute('aria-current', 'location');
+   else link.removeAttribute('aria-current');
+  });
+ }
+ function scheduleSectionSync() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(syncActiveSection);
+ }
+ window.addEventListener('scroll', scheduleSectionSync, { passive: true });
+ window.addEventListener('resize', scheduleSectionSync);
  document.getElementById('copy-profile').addEventListener('click',async()=>{const url='https://github.com/davins526';try{await navigator.clipboard.writeText(url);const el=document.querySelector('#copy-profile span:nth-child(2)');el.textContent=trans('contact.copied');setTimeout(()=>el.textContent=trans('contact.copy'),1900)}catch{window.open(url,'_blank','noopener,noreferrer')}});
  document.getElementById('year').textContent=new Date().getFullYear();
  renderTranslations();
+ syncActiveSection();
 })();

@@ -1,9 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#141517">
+<meta name="theme-color" content="#1c1d20">
+<script>
+try {
+  if (localStorage.getItem('dg-portfolio-theme') === 'light') {
+    document.documentElement.dataset.theme = 'light';
+    document.querySelector('meta[name="theme-color"]').content = '#f5f4f0';
+  }
+} catch {}
+</script>
 <meta name="description" content="Daniil Goncharov, 1C developer. Enterprise integrations, browser and desktop tools, and AI systems experiments.">
 <link rel="canonical" href="https://goncharov-code.ru/">
 <meta property="og:image" content="https://goncharov-code.ru/assets/paper-butterfly.jpg">
@@ -13,18 +21,28 @@
 <link rel="icon" href="./assets/butterfly-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./journal.css?v=scrapbook-utf8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./journal.css?v=scrapbook-3">
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#content" data-i18n="skip">Skip to content</a>
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="#top" aria-label="Daniil Goncharov — home"><img class="brand-mark" src="./assets/butterfly-mark.svg" width="36" height="36" alt=""><span class="brand-rule"></span><span data-i18n="brand.name">Daniil Goncharov</span></a>
     <nav id="site-nav" class="site-nav" aria-label="Main navigation">
       <a href="#about" data-i18n="nav.about">About</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#toolkit" data-i18n="nav.toolkit">Toolkit</a><a href="#journey" data-i18n="nav.journey">Journey</a><a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <div class="header-controls"><div class="language-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    <div class="header-controls">
+      <div class="language-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false" lang="ru" aria-label="Русский">RU</button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.9 14.5A9 9 0 0 1 9.5 3.1 9 9 0 1 0 20.9 14.5Z"/></svg>
+      </button>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 <main id="content">
@@ -38,7 +56,11 @@
   <div class="hero-collage" aria-label="Butterfly, torn paper and travel photographs">
     <div class="hero-top-fragment" aria-hidden="true"></div>
     <div class="sky-fragment"><img class="hero-butterfly" src="./assets/paper-butterfly.jpg" width="410" height="410" alt="A white paper butterfly against a blue sky" fetchpriority="high"></div>
-    <div class="blue-butterfly" aria-hidden="true"><img src="./assets/blue-morpho.png" alt=""></div>
+    <div class="blue-butterfly" aria-hidden="true">
+      <img class="butterfly-wing butterfly-wing-left" src="./assets/blue-morpho.png" width="260" height="260" alt="">
+      <img class="butterfly-wing butterfly-wing-right" src="./assets/blue-morpho.png" width="260" height="260" alt="">
+      <img class="butterfly-body" src="./assets/blue-morpho.png" width="260" height="260" alt="">
+    </div>
     <div class="polaroid lighthouse-card" aria-hidden="true"><img src="./assets/lighthouse.jpg" alt=""></div>
     <div class="hand-note note-hero"><span class="note-pin"></span><span data-i18n-html="hero.note">A small step<br>can change<br>a lot.</span><i></i></div>
     <div class="hero-scrawl rays" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -82,6 +104,6 @@
 </main>
 <footer class="site-footer shell"><a class="footer-brand" href="#top" aria-label="Back to top"><img class="brand-mark" src="./assets/butterfly-mark.svg" width="36" height="36" alt=""></a><span>© <span id="year">2026</span> Daniil Goncharov <span data-i18n="footer.tagline">— Developer &amp; systems thinker</span></span><nav class="footer-nav" aria-label="Footer navigation"><a href="#about" data-i18n="nav.about">About</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#toolkit" data-i18n="nav.toolkit">Toolkit</a><a href="#journey" data-i18n="nav.journey">Journey</a><a href="#contact" data-i18n="nav.contact">Contact</a></nav><div class="language-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div></footer>
 <div id="modal-root"></div>
-<script src="./data.js?v=scrapbook-utf8" defer></script><script src="./journal.js?v=scrapbook-utf8" defer></script>
+<script src="./data.js?v=scrapbook-3" defer></script><script src="./journal.js?v=scrapbook-3" defer></script>
 </body>
 </html>
