@@ -77,6 +77,79 @@
  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
  const menuIsOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
 
+ // Each light follows a fixed route. Only its opacity and position animate.
+ const lights = document.querySelector('.fireflies');
+ const routes = [
+  [6, 25, 29, 17, -4], [90, 57, -37, 19, -8],
+  [17, 83, 42, 23, -13], [76, 17, -23, 21, -16],
+  [35, 47, 18, 24, -8], [59, 78, -34, 22, -17],
+  [96, 88, -25, 20, -3], [47, 12, 24, 26, -10],
+  [3, 61, 32, 18, -12]
+ ];
+ const syncLights = () => {
+  if (reduceMotion.matches) {
+   lights.replaceChildren();
+   return;
+  }
+  if (lights.childElementCount) return;
+  const dots = routes.map(([x, y, dx, period, delay]) => {
+   const dot = document.createElement('i');
+   dot.style.cssText = `--x:${x}%; --y:${y}%; --dx:${dx}px; --period:${period}s; --delay:${delay}s`;
+   return dot;
+  });
+  lights.replaceChildren(...dots);
+ };
+ syncLights();
+ reduceMotion.addEventListener('change', syncLights);
+
+ const movingArt = document.querySelectorAll('.blue-butterfly, .toolkit-butterfly, .sketch-lighthouse');
+ if ('IntersectionObserver' in window) {
+  const artObserver = new IntersectionObserver(entries => {
+   for (const entry of entries) entry.target.toggleAttribute('data-in-view', entry.isIntersecting);
+  });
+  movingArt.forEach(art => artObserver.observe(art));
+ } else {
+  movingArt.forEach(art => art.setAttribute('data-in-view', ''));
+ }
+ const syncPageVisibility = () => root.toggleAttribute('data-page-idle', document.hidden);
+ document.addEventListener('visibilitychange', syncPageVisibility);
+ syncPageVisibility();
+
+ const paperMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+ // Listen for movement only while a sheet is under the pointer. Its original
+ // bounds stay fixed during the gesture so the tilt cannot feed back on itself.
+ document.querySelectorAll('[data-paper]').forEach(paper => {
+  paper.addEventListener('pointerenter', event => {
+   if (event.pointerType === 'touch' || !paperMotion.matches) return;
+   const bounds = paper.getBoundingClientRect();
+   const midpoint = bounds.left + bounds.width / 2;
+   let frame = 0;
+   let pointerX = event.clientX;
+   function paint() {
+    frame = 0;
+    const fraction = Math.max(-1, Math.min(1, (pointerX - midpoint) / (bounds.width / 2)));
+    paper.style.setProperty('--paper-angle', (fraction * 3.8).toFixed(2) + 'deg');
+    paper.style.setProperty('--paper-shift', (fraction * 3).toFixed(2) + 'px');
+   }
+   function track(move) {
+    pointerX = move.clientX;
+    if (!frame) frame = requestAnimationFrame(paint);
+   }
+   function release() {
+    cancelAnimationFrame(frame);
+    paper.removeEventListener('pointermove', track);
+    paper.removeEventListener('pointerleave', release);
+    paper.removeEventListener('pointercancel', release);
+    paper.style.removeProperty('--paper-angle');
+    paper.style.removeProperty('--paper-shift');
+   }
+   paint();
+   paper.addEventListener('pointermove', track, { passive: true });
+   paper.addEventListener('pointerleave', release);
+   paper.addEventListener('pointercancel', release);
+  });
+ });
+
  function syncHeaderLabels() {
   const russian = locale === 'ru';
   const light = root.dataset.theme === 'light';
