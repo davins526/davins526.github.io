@@ -148,10 +148,6 @@ h2 { font-size: clamp(2.3rem, 3.55vw, 3.45rem); }
 .hand-note { position: absolute; z-index: 3; color: var(--ink); font-family: var(--script); font-weight: 700; font-size: clamp(1.25rem, 2.35vw, 1.8rem); line-height: .98; }
 .note-hero { width: 23%; min-width: 7rem; bottom: 8%; left: 0; padding: 4% 3.5% 5%; transform: rotate(-7deg); background: var(--grid-paper); clip-path: var(--tear); }
 .note-hero i { display: block; width: 66%; height: 4px; margin-top: .4rem; background: var(--pen); transform: rotate(-7deg); clip-path: polygon(0 15%, 100% 0, 91% 100%, 8% 65%); }
-.rays { position: absolute; z-index: 1; top: 22%; left: -4%; transform: rotate(24deg); }
-.rays i { display: block; width: 29px; height: 1px; margin: 7px 0; background: var(--doodle); transform: rotate(15deg); }
-.rays i:nth-child(2) { transform: rotate(-3deg); width: 34px; }
-.rays i:nth-child(3) { transform: rotate(-33deg); width: 26px; }
 .spiral { position: absolute; z-index: 3; font-family: Georgia, serif; bottom: 4%; right: 25%; font-size: clamp(2rem, 6vw, 5rem); transform: rotate(-13deg); color: var(--doodle); line-height: 1; }
 .post-lines { position: absolute; z-index: 3; right: -2%; bottom: 13%; color: var(--doodle); transform: rotate(9deg); line-height: 1; letter-spacing: -.19em; font-size: 2rem; }
 .index-strip { display: flex; justify-content: space-between; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; min-height: 61px; border-bottom: 1px solid var(--line); padding: .75rem 2%; text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; color: var(--muted); }
@@ -176,12 +172,26 @@ h2 { font-size: clamp(2.3rem, 3.55vw, 3.45rem); }
 .deer-doodle { bottom: 1.25rem; right: -5%; width: 11%; }
 
 .sketch-lighthouse {
+  --beam-length: clamp(68px, 11vw, 136px);
   position: absolute;
   left: -5%;
   bottom: -.15rem;
-  height: clamp(86px, 9.5vw, 137px);
+  height: clamp(106px, 12vw, 151px);
   aspect-ratio: 225 / 480;
   pointer-events: none;
+}
+@media (min-width: 1100px) {
+  .about-section { scroll-margin-top: clamp(0px, 100vw - 1570px, 5rem); }
+  .sketch-lighthouse {
+    /* Shell margin plus the inset from its edge to the About heading. */
+    --left-space: calc(max(4.5vw, (100vw - 1260px) / 2) + 3vw);
+    --beam-length: clamp(70px, var(--left-space) * .62, 265px);
+    left: calc(var(--left-space) * -.62);
+    bottom: -2.3rem;
+    width: min(216px, var(--left-space) * .70);
+    height: auto;
+    transform: translateX(-50%);
+  }
 }
 .sketch-lighthouse img { width: 100%; height: 100%; filter: brightness(0) invert(.87); opacity: .85; }
 [data-theme="light"] .sketch-lighthouse img { filter: none; }
@@ -193,21 +203,29 @@ h2 { font-size: clamp(2.3rem, 3.55vw, 3.45rem); }
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, #fff6d9 0 11%, #f7d6a1af 24%, #eec99738 48%, transparent 72%);
-  opacity: .24;
+  background: radial-gradient(circle, #fffdf1 0 12%, #fff1b9 20%, #ffcc76bb 34%, #ffc47142 54%, transparent 72%);
+  opacity: .72;
+}
+.lantern::after {
+  content: "";
+  position: absolute;
+  inset: -85%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe7 0 3%, #ffe5a687 10%, #f9c87e30 37%, transparent 70%);
 }
 .lantern::before {
   content: "";
   position: absolute;
   inset: 50% auto auto 50%;
-  width: clamp(52px, 7vw, 105px);
-  height: 180%;
+  width: var(--beam-length);
+  aspect-ratio: 3.4;
   transform-origin: left center;
-  clip-path: polygon(0 49%, 100% 0, 100% 100%, 0 51%);
-  background: linear-gradient(90deg, #e9c68d80, #f5d7a327 48%, transparent);
+  mask-image: conic-gradient(from 79deg at 0 50%, transparent, #000b 4deg, black 10deg 12deg, #000b 18deg, transparent 22deg);
+  background: linear-gradient(90deg, #fff5cb, #ffe1a7bc 24%, #f7cb774a 62%, transparent);
   transform: translateY(-50%) rotate(-5deg);
 }
-[data-theme="light"] .lantern { background: radial-gradient(circle, #fff7d0 10%, #cc9744aa 32%, transparent 72%); }
+[data-theme="light"] .lantern { background: radial-gradient(circle, #fffceb 0 15%, #ffe8a0 23%, #cf943dc9 38%, transparent 72%); }
+[data-theme="light"] .lantern::before { background: linear-gradient(90deg, #ffc75d, #dea24c9c 35%, transparent); }
 
 .journey-stage { position: relative; isolation: isolate; overflow: clip; }
 .journey-stage .journey-section { z-index: 1; }
@@ -239,7 +257,7 @@ h2 { font-size: clamp(2.3rem, 3.55vw, 3.45rem); }
 @media (max-width: 580px) {
   .journey-pines::after { inset: auto 0 0; width: 92%; height: 43%; opacity: .38; }
   [data-theme="light"] .journey-pines::after { opacity: .24; }
-  .sketch-lighthouse { height: 85px; left: -1%; }
+  .sketch-lighthouse { height: clamp(94px, 27vw, 120px); left: -2%; }
 }
 
 .projects-section { padding-bottom: 1.45rem; }
@@ -435,7 +453,6 @@ h2 { font-size: clamp(2.3rem, 3.55vw, 3.45rem); }
   .hero-copy { padding: 2.25rem 2% 1rem; }
   .hero-collage { width: 100%; margin: 0; }
   .hero-top-fragment { right: 4%; }
-  .rays { left: 0; }
   .index-strip { display: grid; grid-template-columns: repeat(3, 1fr); padding: .7rem 2% 1rem; }
   .about-section { padding: 2.3rem 3% 2.05rem; }
   .about-body { padding: 1.1rem 0 0; }
@@ -501,10 +518,7 @@ h2 { font-size: clamp(2.3rem, 3.55vw, 3.45rem); }
   opacity: 0;
 }
 [data-theme="light"] .fireflies { color: #477b9f; opacity: .54; }
-@media (max-width: 640px) {
-  .fireflies i:nth-child(n+5) { display: none; }
-}
-.hero-scrawl, .spiral, .post-lines { pointer-events: none; }
+.spiral, .post-lines { pointer-events: none; }
 .scrap-butterfly { pointer-events: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -517,10 +531,9 @@ h2 { font-size: clamp(2.3rem, 3.55vw, 3.45rem); }
   [data-page-idle] :is(.fireflies i, .butterfly-wing, .lantern), [data-page-idle] .lantern::before { animation-play-state: paused; }
 }
 @keyframes beacon {
-  0%, 34%, 100% { opacity: .15; }
-  53% { opacity: .98; }
-  63% { opacity: .8; }
-  82% { opacity: .18; }
+  0%, 27%, 100% { opacity: .41; }
+  51%, 61% { opacity: 1; }
+  83% { opacity: .53; }
 }
 @keyframes beam-turn {
   0%, 34% { transform: translateY(-50%) rotate(-13deg) scaleX(.45); }

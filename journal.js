@@ -84,15 +84,26 @@
   [17, 83, 42, 23, -13], [76, 17, -23, 21, -16],
   [35, 47, 18, 24, -8], [59, 78, -34, 22, -17],
   [96, 88, -25, 20, -3], [47, 12, 24, 26, -10],
-  [3, 61, 32, 18, -12]
+  [3, 61, 32, 18, -12], [28, 19, -26, 22, -8],
+  [81, 81, 18, 17, -11], [64, 40, 33, 21, -5],
+  [12, 48, -23, 23, -14], [95, 22, -36, 19, -9],
+  [72, 65, 30, 20, -6], [40, 93, -24, 26, -17],
+  [22, 67, 31, 22, -9], [53, 32, -19, 17, -13],
+  [7, 94, 25, 24, -6], [83, 36, -28, 18, -12],
+  [32, 74, -22, 20, -4], [68, 9, 24, 25, -16],
+  [44, 62, 20, 19, -10], [92, 73, -29, 23, -14],
+  [15, 13, 21, 18, -5], [57, 56, -28, 21, -15],
+  [74, 95, 24, 25, -10]
  ];
+ const smallSky = matchMedia('(max-width: 640px)');
  const syncLights = () => {
   if (reduceMotion.matches) {
    lights.replaceChildren();
    return;
   }
-  if (lights.childElementCount) return;
-  const dots = routes.map(([x, y, dx, period, delay]) => {
+  const count = smallSky.matches ? 12 : routes.length;
+  if (lights.childElementCount === count) return;
+  const dots = routes.slice(0, count).map(([x, y, dx, period, delay]) => {
    const dot = document.createElement('i');
    dot.style.cssText = `--x:${x}%; --y:${y}%; --dx:${dx}px; --period:${period}s; --delay:${delay}s`;
    return dot;
@@ -101,6 +112,7 @@
  };
  syncLights();
  reduceMotion.addEventListener('change', syncLights);
+ smallSky.addEventListener('change', syncLights);
 
  const movingArt = document.querySelectorAll('.blue-butterfly, .toolkit-butterfly, .sketch-lighthouse');
  if ('IntersectionObserver' in window) {
