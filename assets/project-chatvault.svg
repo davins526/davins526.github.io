@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs><radialGradient id="b" cx=".75" cy=".18" r=".94"><stop stop-color="#4b657b"/><stop offset="1" stop-color="#162431"/></radialGradient><filter id="g"><feTurbulence baseFrequency=".48" numOctaves="3" seed="9" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+  <rect width="600" height="400" fill="url(#b)"/>
+  <path d="M61 337h478M61 62h478M91 42v316M509 42v316" fill="none" stroke="#a5bbc9" stroke-opacity=".4" stroke-dasharray="3 10"/>
+  <g fill="#273d50" stroke="#e0e7e8" stroke-width="6" stroke-linejoin="round">
+    <path d="m129 152 69-66 279 38-44 67Zm0 0 304 39-12 132-281-24Z"/>
+    <path d="m433 191 44-67-14 133-42 66Z" fill="#192838"/>
+    <path d="m241 232 89 10-2 30-88-10Z" fill="#9cb6c9"/>
+  </g>
+  <path d="m151 174 259 34m-249 73 63 7m126 16 52 5m-220-163 54-44m-30 48 50-41m119 62 44-35" fill="none" stroke="#bfcfda" stroke-width="2" opacity=".75"/>
+  <rect width="600" height="400" filter="url(#g)" opacity=".15"/>
+</svg>
