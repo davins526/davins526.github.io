@@ -49,8 +49,8 @@
   document.querySelector('.index-strip').setAttribute('aria-label',locale==='en'?'Page sections':'Разделы страницы');
   document.querySelector('.brand').setAttribute('aria-label',locale==='en'?'Daniil Goncharov — home':'Даниил Гончаров — главная');
   syncHeaderLabels();
-  document.querySelector('.hero-collage').setAttribute('aria-label',locale==='en'?'Butterfly, torn paper and travel photographs':'Бабочка, бумажный коллаж и фотографии');
-  document.querySelector('.developer-photo').alt=locale==='en'?'A code editor and terminal on a desk beside a dusk window':'Редактор кода и терминал на рабочем столе у вечернего окна';
+  document.querySelector('.hero-collage').setAttribute('aria-label', locale === 'en' ? 'Paper plane, blue butterfly and coastal photographs' : 'Бумажный самолётик, голубая бабочка и фотографии побережья');
+  document.querySelector('.hero-print').alt = locale === 'en' ? 'Paper plane folded from printed code, gliding over a blue coastal landscape' : 'Бумажный самолётик из листинга кода парит над синим побережьем';
   document.querySelector('.project-filters').setAttribute('aria-label',locale==='en'?'Project filters':'Фильтры проектов');
   renderCards();renderStack();renderTimeline();
  };
